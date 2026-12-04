@@ -49,7 +49,7 @@ Android mobile app for electronics inventory management, built with Flutter. Con
 | **Low-stock alerts** | Notification on startup for parts below minimum stock |
 | **History** | Quick access to recently viewed parts |
 | **CSV export** | Export search results via the native share dialog |
-| **Language** | UI language switchable between English and Polish |
+| **Language** | UI language switchable between English, Polish and Simplified Chinese |
 
 ---
 
@@ -114,7 +114,7 @@ On first launch, open the **Config** tab and fill in:
 | **Camera zoom** | Zoom level for barcode scanning (1.0× – 3.0×) |
 | **Sunmi printer** | Enable/disable Sunmi printing options |
 | **Niimbot printer** | Enable/disable Niimbot label printing options |
-| **Language** | Switch UI language between English (`en`) and Polish (`pl`) |
+| **Language** | Switch UI language between English (`en`), Polish (`pl`) and Simplified Chinese (`zh`) |
 
 The printer toggles hide hardware options not available on your device.
 

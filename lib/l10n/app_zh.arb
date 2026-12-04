@@ -1,0 +1,445 @@
+{
+  "@@locale": "zh",
+
+  "navSearch": "搜索",
+  "navIpnGenerator": "IPN 生成器",
+  "navCategories": "分类",
+  "navReview": "审核",
+  "navConfig": "配置",
+
+  "lowStockBanner": "{count} 个元件库存不足",
+  "@lowStockBanner": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "show": "显示",
+  "dismiss": "忽略",
+
+  "cancel": "取消",
+  "save": "保存",
+  "refresh": "刷新",
+  "search": "搜索",
+  "scan": "扫描",
+  "print": "打印",
+  "connect": "连接",
+  "more": "更多...",
+  "reset": "重置",
+  "assign": "分配",
+  "selectAll": "全选",
+  "deselectAll": "取消全选",
+  "commentOptional": "备注（可选）",
+  "commentHint": "例如：TME 到货、项目使用...",
+  "saveChanges": "保存更改",
+  "confirmAndSave": "确认并保存",
+  "tryAgain": "重试",
+  "none": "— 无 —",
+  "filterAll": "全部",
+  "location": "位置",
+  "quantity": "数量",
+
+  "configTitle": "Part-DB 配置",
+  "configBaseUrlHint": "基础 URL（例如 http://192.168.1.10:8000）",
+  "configScanToken": "扫描令牌",
+  "configSaveAndVerify": "保存并验证令牌",
+  "configTokenOk": "✅ 令牌有效（用户：{user}）",
+  "@configTokenOk": {
+    "placeholders": {
+      "user": { "type": "String" }
+    }
+  },
+  "configTokenSavedButFailed": "⚠️ 令牌已保存，但验证失败：{error}",
+  "@configTokenSavedButFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "configZoomLevel": "缩放级别",
+  "configPrinters": "打印机",
+  "configSunmiTitle": "Sunmi 打印机",
+  "configSunmiSubtitle": "通过 Sunmi 打印小票/标签",
+  "configNiimbotTitle": "Niimbot 打印机",
+  "configNiimbotSubtitle": "通过 Niimbot 蓝牙打印标签",
+  "configAppVersion": "应用版本 v{version}",
+  "@configAppVersion": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "configLanguage": "语言",
+
+  "configAuthMethod": "登录方式",
+  "configAuthMethodToken": "API 令牌",
+  "configAuthMethodOAuth": "OAuth",
+  "configOAuthLogin": "通过 OAuth 登录",
+  "configOAuthLoggingIn": "正在登录...",
+  "configOAuthLoggedInAs": "✅ 已通过 OAuth 登录（用户：{user}）",
+  "@configOAuthLoggedInAs": {
+    "placeholders": {
+      "user": { "type": "String" }
+    }
+  },
+  "configOAuthLoggedInButFailed": "⚠️ 已通过 OAuth 登录，但验证失败：{error}",
+  "@configOAuthLoggedInButFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "configOAuthLogout": "退出登录",
+  "configOAuthCancelled": "OAuth 登录已取消",
+  "configOAuthFailed": "OAuth 登录错误：{error}",
+  "@configOAuthFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "configOAuthNeedsUrl": "请先输入基础 URL",
+  "configOAuthExplanation": "使用您的 Part-DB 账户登录，而无需粘贴 API 令牌。需要启用 OAuth 服务器的 Part-DB 2.15 或更高版本。",
+  "configOAuthClientIdTitle": "需要 OAuth 客户端 ID",
+  "configOAuthClientIdExplanation": "此服务器已禁用自动注册。请让您的 Part-DB 管理员在“工具 → OAuth 客户端”中使用下面的重定向 URI 创建 OAuth 客户端，然后粘贴他们提供的客户端 ID。",
+  "configOAuthRedirectUriLabel": "重定向 URI",
+  "configOAuthRedirectUriCopied": "重定向 URI 已复制",
+  "configOAuthClientIdLabel": "客户端 ID",
+  "configOAuthClientIdContinue": "继续",
+
+  "searchTitle": "搜索元件",
+  "searchHint": "输入 IPN、名称、参数...",
+  "searching": "🔎 正在搜索...",
+  "searchNoResults": "未找到“{query}”的结果",
+  "@searchNoResults": {
+    "placeholders": {
+      "query": { "type": "String" }
+    }
+  },
+  "searchFound": "找到：{count}",
+  "@searchFound": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchOnlyLowStock": "仅显示低库存",
+  "searchSortFilter": "排序 / 筛选",
+  "searchExportCsv": "导出 CSV",
+  "searchExportError": "导出错误：{error}",
+  "@searchExportError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "searchInventory": "库存盘点",
+  "searchOrScan": "搜索或扫描元件",
+  "recentlyViewed": "最近查看",
+  "sortSectionTitle": "排序",
+  "sortNone": "无",
+  "sortNameAsc": "名称 A-Z",
+  "sortNameDesc": "名称 Z-A",
+  "sortStockAsc": "库存 ↑",
+  "sortStockDesc": "库存 ↓",
+  "categoryLabel": "分类",
+  "resetFilters": "重置筛选",
+  "noLowStockParts": "没有低库存元件",
+  "savedQty": "✅ {name}：{qty} 个",
+  "@savedQty": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "qty": { "type": "String" }
+    }
+  },
+  "errorGeneric": "❌ 错误：{error}",
+  "@errorGeneric": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+
+  "addPhoto": "添加照片",
+  "cameraSource": "相机",
+  "gallerySource": "相册",
+  "photoAdded": "照片已添加到 PartDB",
+  "uploadError": "上传错误：{error}",
+  "@uploadError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "dataRefreshed": "数据已刷新",
+  "refreshError": "刷新错误：{error}",
+  "@refreshError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "fetchParamsError": "无法获取参数",
+  "savedLot": "已保存：{location} = {qty}",
+  "@savedLot": {
+    "placeholders": {
+      "location": { "type": "String" },
+      "qty": { "type": "String" }
+    }
+  },
+  "printSunmi": "打印（Sunmi）",
+  "niimbotLabels": "Niimbot 标签",
+  "printed": "已打印",
+  "printError": "打印错误：{error}",
+  "@printError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "categoryText": "分类：{category}",
+  "@categoryText": {
+    "placeholders": {
+      "category": { "type": "String" }
+    }
+  },
+  "manufacturerText": "制造商：{manufacturer}",
+  "@manufacturerText": {
+    "placeholders": {
+      "manufacturer": { "type": "String" }
+    }
+  },
+  "tagsText": "标签：{tags}",
+  "@tagsText": {
+    "placeholders": {
+      "tags": { "type": "String" }
+    }
+  },
+  "noteText": "备注：{note}",
+  "@noteText": {
+    "placeholders": {
+      "note": { "type": "String" }
+    }
+  },
+  "parametersLabel": "参数：",
+  "paramUpdated": "已更新：{name}",
+  "@paramUpdated": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "saveError": "保存错误：{error}",
+  "@saveError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+
+  "labelsFor": "标签：{name}",
+  "@labelsFor": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "labelTypeSection": "标签类型",
+  "labelDrawer": "抽屉标签 22×14mm",
+  "labelDrawerSub": "名称 + DataMatrix",
+  "labelSpoolParam": "料盘 – 参数 12×40mm",
+  "labelSpoolParamSub": "文本 + DataMatrix",
+  "labelSpoolBarcode": "料盘 – 条码 12×40mm",
+  "labelSpoolBarcodeSub": "Code128 条码",
+  "drawerLabelConfig": "抽屉标签配置",
+  "nameFontSize": "名称文字大小：",
+  "spoolLabelParams": "料盘标签上的参数",
+  "connecting": "正在连接打印机...",
+  "connected": "✅ 已连接",
+  "connectionError": "❌ 连接错误：{error}",
+  "@connectionError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "disconnected": "已断开连接",
+  "selectLabelTypeWarning": "⚠️ 请至少选择一种标签类型",
+  "printing": "正在打印...",
+  "printingDrawerLabel": "正在打印抽屉标签...",
+  "printingSpoolLabels": "正在打印料盘标签...",
+  "printingParamLabel": "正在打印参数标签...",
+  "printingBarcodeLabel": "正在打印条码标签...",
+  "printDone": "✅ 已打印",
+  "disconnectPrinter": "断开打印机连接",
+  "connectPrinter": "连接打印机",
+
+  "stockTakingTitle": "库存盘点",
+  "saveCorrectionsTooltip": "保存修正",
+  "scanNextPart": "扫描下一个元件",
+  "scanIpnOrName": "扫描 IPN 或元件名称",
+  "notFound": "未找到：{raw}",
+  "@notFound": {
+    "placeholders": {
+      "raw": { "type": "String" }
+    }
+  },
+  "noStorageLocations": "{name}：没有存储位置",
+  "@noStorageLocations": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "alreadyOnList": "{name} 已在列表中（{location}）",
+  "@alreadyOnList": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "location": { "type": "String" }
+    }
+  },
+  "noDiscrepancies": "没有需要保存的差异",
+  "saveCorrectionsTitle": "保存修正？",
+  "willUpdatePositions": "将更新 {count} 项。",
+  "@willUpdatePositions": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "savedWithErrors": "已保存：{ok}，错误：{fail}",
+  "@savedWithErrors": {
+    "placeholders": {
+      "ok": { "type": "int" },
+      "fail": { "type": "int" }
+    }
+  },
+  "chooseLocation": "选择位置：{name}",
+  "@chooseLocation": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "stockAmount": "库存：{amount}",
+  "@stockAmount": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+
+  "reviewTitle": "审核（{count}）",
+  "@reviewTitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "reviewTitleEmpty": "元件审核",
+  "noPartsToReview": "没有需要审核的元件",
+  "noPartsWithoutIpnSelected": "所选元件均已有 IPN",
+  "generatedIpnCount": "已为 {count} 个元件生成 IPN",
+  "@generatedIpnCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "generateIpnError": "IPN 生成错误：{error}",
+  "@generateIpnError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "selectParts": "选择元件",
+  "assignLocationTitle": "分配位置",
+  "noReadyParts": "没有就绪的元件（需要 IPN + 位置）",
+  "confirmErrors": "错误：{errors}",
+  "@confirmErrors": {
+    "placeholders": {
+      "errors": { "type": "String" }
+    }
+  },
+  "confirmedPartsCount": "已确认 {count} 个元件",
+  "@confirmedPartsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "selectLabelType": "选择标签类型",
+  "printedLabelsCount": "已打印 {count} 个标签",
+  "@printedLabelsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "drawerLabel": "抽屉",
+  "spoolLabel": "料盘",
+  "generateIpnBtn": "生成 IPN",
+  "locationLabel": "位置",
+  "chooseDots": "选择…",
+  "confirmedBanner": "已确认：{count} 个元件",
+  "@confirmedBanner": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "printerConnected": "已连接",
+  "noPrinter": "未连接打印机",
+  "printLabelsCount": "打印 {count} 个标签",
+  "@printLabelsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "confirmReady": "确认（{count}）",
+  "@confirmReady": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "confirmSelected": "确认所选",
+
+  "ipnGeneratorTitle": "IPN 生成器",
+  "allPartsHaveIpn": "所有元件均已有 IPN。",
+  "noPartsWithoutIpn": "没有缺少 IPN 的元件",
+  "partsWithoutIpnCount": "缺少 IPN 的元件：{count}  •  已选择：{selected}",
+  "@partsWithoutIpnCount": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "selected": { "type": "int" }
+    }
+  },
+  "refreshListTooltip": "刷新列表",
+  "confirmIpnGenTitle": "确认生成 IPN",
+  "selectPartsToGenerate": "选择要生成 IPN 的元件",
+  "generateIpnForCount": "为 {count} 个元件生成 IPN",
+  "@generateIpnForCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "savedIpnCount": "✅ 已保存 IPN：{saved}/{total}",
+  "@savedIpnCount": {
+    "placeholders": {
+      "saved": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "fetchError": "❌ 获取错误：{error}",
+  "@fetchError": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+
+  "categoriesTitle": "分类",
+  "noCategories": "没有分类",
+  "noPartsInCategory": "此分类中没有元件",
+  "errorText": "错误：{error}",
+  "@errorText": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+
+  "scanTitle": "扫描条码",
+  "selectCodeType": "选择条码类型",
+  "scanMode": "模式：{mode}",
+  "@scanMode": {
+    "placeholders": {
+      "mode": { "type": "String" }
+    }
+  },
+
+  "invalidAmount": "无效的数量",
+  "paramRangeReadOnly": "范围值 — 请在 Part-DB 中编辑",
+  "indexingParameters": "正在索引参数值 {done}/{total}…",
+  "@indexingParameters": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "configOAuthReadOnly": "⚠️ 已授予只读访问权限 — 修改库存、IPN 或参数将失败。请重新登录并选择编辑级别。"
+}
