@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../models/part.dart';
 import '../models/api_exception.dart';
+import 'http_body.dart';
 import 'oauth_service.dart';
 
 class ApiService extends ChangeNotifier {
@@ -286,7 +287,7 @@ class ApiService extends ChangeNotifier {
   /// Wyciąga czytelny opis błędu z odpowiedzi PartDB (hydra:description / violations / detail).
   String _extractError(http.Response r, String fallback) {
     try {
-      final decoded = json.decode(r.body);
+      final decoded = json.decode(decodeResponseBody(r));
       if (decoded is Map) {
         final violations = decoded['violations'];
         if (violations is List && violations.isNotEmpty) {
@@ -318,7 +319,7 @@ class ApiService extends ChangeNotifier {
       if (r.statusCode != 200) {
         throw ApiException(r.statusCode, _extractError(r, errorLabel));
       }
-      final decoded = json.decode(r.body);
+      final decoded = json.decode(decodeResponseBody(r));
       if (decoded is List) {
         all.addAll(decoded.whereType<Map>().map((m) => Map<String, dynamic>.from(m)));
         break;
@@ -372,7 +373,7 @@ class ApiService extends ChangeNotifier {
   Future<Map<String, dynamic>> getCurrentTokenInfo() async {
     final r = await _get(Uri.parse(_join('/api/tokens/current')));
     if (r.statusCode == 200) {
-      return json.decode(r.body) as Map<String, dynamic>;
+      return json.decode(decodeResponseBody(r)) as Map<String, dynamic>;
     } else {
       throw ApiException(r.statusCode, 'Token verification error (${r.statusCode})');
     }
@@ -452,7 +453,7 @@ class ApiService extends ChangeNotifier {
     final r = await _patch(Uri.parse(_join('/api/part_lots/$lotId')), body);
 
     if (r.statusCode == 200) {
-      return PartLot.fromJson(Map<String, dynamic>.from(json.decode(r.body)));
+      return PartLot.fromJson(Map<String, dynamic>.from(json.decode(decodeResponseBody(r))));
     } else {
       throw ApiException(r.statusCode, _extractError(r, 'Stock save error'));
     }
@@ -511,7 +512,7 @@ class ApiService extends ChangeNotifier {
   Future<Part> fetchPartById(int partId) async {
     final r = await _get(Uri.parse(_join('/api/parts/$partId')));
     if (r.statusCode == 200) {
-      return Part.fromJson(Map<String, dynamic>.from(json.decode(r.body)));
+      return Part.fromJson(Map<String, dynamic>.from(json.decode(decodeResponseBody(r))));
     } else {
       throw ApiException(r.statusCode, _extractError(r, 'Fetch part error'));
     }
@@ -566,7 +567,7 @@ class ApiService extends ChangeNotifier {
     if (postR.statusCode != 201) {
       throw ApiException(postR.statusCode, _extractError(postR, 'Create lot error'));
     }
-    final created = PartLot.fromJson(Map<String, dynamic>.from(json.decode(postR.body)));
+    final created = PartLot.fromJson(Map<String, dynamic>.from(json.decode(decodeResponseBody(postR))));
 
     await patchPartLotStorageLocation(created.id, locationIri);
     return created;

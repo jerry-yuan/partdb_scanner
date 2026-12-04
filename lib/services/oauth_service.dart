@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:http/http.dart' as http;
 import '../models/api_exception.dart';
+import 'http_body.dart';
 
 /// PKCE OAuth2 client for the Part-DB 2.15+ built-in OAuth server
 /// (`/oauth/authorize`, `/oauth/token`, `/oauth/register`).
@@ -61,7 +62,7 @@ class OAuthService {
       ).timeout(_timeout);
 
       if (r.statusCode == 200 || r.statusCode == 201) {
-        final decoded = json.decode(r.body);
+        final decoded = json.decode(decodeResponseBody(r));
         if (decoded is Map) {
           return decoded['client_id']?.toString();
         }
@@ -138,10 +139,10 @@ class OAuthService {
     ).timeout(_timeout, onTimeout: () => throw TimeoutException('No server response (timeout 15s)'));
 
     if (r.statusCode != 200) {
-      throw ApiException(r.statusCode, 'OAuth token error (${r.statusCode}): ${_describeError(r.body)}');
+      throw ApiException(r.statusCode, 'OAuth token error (${r.statusCode}): ${_describeError(decodeResponseBody(r))}');
     }
 
-    final decoded = json.decode(r.body) as Map<String, dynamic>;
+    final decoded = json.decode(decodeResponseBody(r)) as Map<String, dynamic>;
     final accessToken = decoded['access_token']?.toString();
     final refreshToken = decoded['refresh_token']?.toString();
     final expiresIn = decoded['expires_in'];

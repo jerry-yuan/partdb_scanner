@@ -146,6 +146,26 @@ void main() {
     });
   });
 
+  test('decodes UTF-8 bodies when the server omits the charset', () async {
+    // Part-DB returns application/ld+json without a charset; http would fall
+    // back to Latin-1 and garble CJK names (regression: mojibake categories).
+    final client = MockClient((req) async => http.Response.bytes(
+          utf8.encode(json.encode({
+            'hydra:member': [
+              {'id': 1, 'name': '电阻', 'parent': null},
+            ],
+            'hydra:view': {},
+          })),
+          200,
+          headers: {'content-type': 'application/ld+json'},
+        ));
+    final api = ApiService(client: client)..baseUrl = 'https://example.com';
+
+    final categories = await api.fetchCategories();
+
+    expect(categories.single.name, '电阻');
+  });
+
   test('saveConfig persists token mode so it survives a restart', () async {
     FlutterSecureStorage.setMockInitialValues({'partdb_auth_method': 'oauth', 'partdb_refresh_token': 'rt'});
     final api = ApiService();
