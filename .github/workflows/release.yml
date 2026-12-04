@@ -38,10 +38,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # Flutter 3.50+ requires Gradle >= 9.3.1 / AGP >= 9.1.1, while this
+      # project still uses Gradle 8.14.1 / AGP 8.11.1. Pin 3.44.x (which
+      # supports that toolchain) until the Android build is migrated.
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version: '3.44.9'
           cache: true
 
       - name: Install dependencies
