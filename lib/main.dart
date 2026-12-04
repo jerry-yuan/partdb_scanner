@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'services/api_service.dart';
+import 'services/system_http_client.dart';
 import 'pages/category_browser_page.dart';
 import 'pages/config_page.dart';
 import 'pages/ipn_generator_page.dart';
@@ -10,7 +11,7 @@ import 'pages/search_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final apiService = ApiService();
+  final apiService = ApiService(client: await SystemHttpClient.create());
   await apiService.loadConfig();
   runApp(MyApp(apiService: apiService));
 }

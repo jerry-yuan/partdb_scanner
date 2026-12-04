@@ -18,6 +18,9 @@ Requirements:
 - No trailing slash
 - No `/api` path – it is added automatically
 - HTTP or HTTPS (the certificate must be trusted by the Android system)
+- A private CA installed in Android's credential store — including one managed
+  by an MDM/enterprise profile — is supported; no certificate has to be bundled
+  with the app.
 
 The value is stored in **Flutter Secure Storage** (key `partdb_base_url`).
 
