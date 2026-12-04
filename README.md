@@ -118,6 +118,11 @@ On first launch, open the **Config** tab and fill in:
 
 The printer toggles hide hardware options not available on your device.
 
+> **HTTPS with a private CA:** the app trusts the CA certificates installed in
+> Android's credential store, including certificates managed by an MDM or
+> enterprise profile. There is no need to bundle the CA with the app, and TLS
+> verification is not disabled.
+
 ---
 
 ## Label printing (Niimbot)

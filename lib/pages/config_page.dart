@@ -36,7 +36,6 @@ class _ConfigPageState extends State<ConfigPage> {
   String _authMethod = 'token';
   bool _oauthLoading = false;
   String _oauthStatus = '';
-  final _oauthService = OAuthService();
 
   @override
   void initState() {
@@ -127,7 +126,7 @@ class _ConfigPageState extends State<ConfigPage> {
       // the app requests now - otherwise the server rejects the login.
       final api = widget.apiService;
       final cachedUsable = api.oauthClientId.isNotEmpty && api.oauthClientScope == OAuthService.scope;
-      String? clientId = cachedUsable ? api.oauthClientId : await _oauthService.registerClient(url);
+      String? clientId = cachedUsable ? api.oauthClientId : await api.registerOAuthClient(url);
 
       if (clientId == null || clientId.isEmpty) {
         if (!mounted) return;
@@ -138,7 +137,7 @@ class _ConfigPageState extends State<ConfigPage> {
         }
       }
 
-      final result = await _oauthService.authorizeAndExchange(url, clientId);
+      final result = await api.authorizeOAuth(url, clientId);
       await widget.apiService.saveOAuthSession(
         accessToken: result.accessToken,
         refreshToken: result.refreshToken,

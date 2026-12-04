@@ -139,6 +139,16 @@ class ApiService extends ChangeNotifier {
     }
   }
 
+  /// Registers a new OAuth client on [url] (RFC 7591 dynamic client
+  /// registration) through the same HTTP client as the API requests, so a
+  /// private CA trusted by the system is also used here.
+  Future<String?> registerOAuthClient(String url) =>
+      _oauthService.registerClient(url);
+
+  /// Runs the browser authorization flow and exchanges the code for tokens.
+  Future<OAuthTokenResult> authorizeOAuth(String url, String clientId) =>
+      _oauthService.authorizeAndExchange(url, clientId);
+
   /// Refreshes the OAuth access token if it's missing or about to expire.
   Future<void> _ensureFreshToken({bool force = false}) async {
     if (authMethod != 'oauth') return;

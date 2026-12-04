@@ -20,6 +20,7 @@ lib/
 │   └── stock_taking_page.dart # Stock taking
 └── services/
     ├── api_service.dart        # Part-DB REST client
+    ├── system_http_client.dart # TLS client with Android's trusted CAs
     ├── history_service.dart    # Recently viewed history
     ├── export_service.dart     # CSV export
     ├── printer_service.dart    # Sunmi printer
@@ -129,6 +130,16 @@ Key methods:
 | `uploadAttachment(partId, bytes)` | Upload a photo as base64 |
 
 Standard timeout: **10 s**, for file upload: **30 s**.
+
+#### TLS and private CAs
+
+`SystemHttpClient` builds the `IOClient` used by both `ApiService` and
+`OAuthService`. Dart's TLS stack does not read Android's certificate store, so
+the app asks `MainActivity` (method channel
+`com.bartkepl.partdb_scanner/system_ca`) for the roots trusted by Android and
+adds them to a `SecurityContext(withTrustedRoots: true)`. Private CAs installed
+on the device — including MDM-managed ones — therefore work without disabling
+chain or hostname verification. See ADR-006 in `doc/adr/`.
 
 ### HistoryService
 

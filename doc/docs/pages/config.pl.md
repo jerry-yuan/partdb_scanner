@@ -18,6 +18,9 @@ Wymagania:
 - Brak końcowego ukośnika
 - Bez ścieżki `/api` – dodawana automatycznie
 - HTTP lub HTTPS (certyfikat musi być zaufany przez system Android)
+- Obsługiwany jest prywatny CA zainstalowany w magazynie poświadczeń Androida —
+  także taki zarządzany przez MDM/profil enterprise; nie trzeba dołączać
+  certyfikatu do aplikacji.
 
 Wartość przechowywana w **Flutter Secure Storage** (klucz `partdb_base_url`).
 
