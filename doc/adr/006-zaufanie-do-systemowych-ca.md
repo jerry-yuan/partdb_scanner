@@ -21,9 +21,14 @@ tokenów API oraz danych magazynowych.
 
 1. `MainActivity` udostępnia przez `MethodChannel`
    (`com.bartkepl.partdb_scanner/system_ca`) listę zaufanych korzeni Androida.
-   Pochodzą one z `TrustManagerFactory` z domyślnym magazynem
-   (`AndroidCAStore`), który zawiera także certyfikaty dodane przez
-   użytkownika lub MDM.
+   Pochodzą one z trzech źródeł, scalanych bez duplikatów:
+   - `TrustManagerFactory` z domyślnym magazynem (`AndroidCAStore`) —
+     certyfikaty systemowe, użytkownika i MDM;
+   - bezpośrednio `KeyStore` typu `AndroidCAStore` — niektóre ROM-y ukrywają
+     aliasy użytkownika przed menedżerem zaufania;
+   - katalogi `/system/etc/security/cacerts`, APEX Conscrypt oraz
+     `/data/misc/keychain/cacerts-added` — Android 14+ potrafi ignorować
+     certyfikaty dopisane tylko do `/system`.
 2. `SystemHttpClient.create()` tworzy `SecurityContext(withTrustedRoots: true)`,
    dodaje do niego otrzymane PEM-y i zwraca `IOClient` z takim `HttpClient`.
 3. `ApiService` i `OAuthService` korzystają z tego samego klienta, więc wymiana
@@ -31,6 +36,8 @@ tokenów API oraz danych magazynowych.
 4. Zwykła walidacja łańcucha i nazwy hosta pozostaje włączona. Jeśli kanał
    platformowy jest niedostępny (testy, inne platformy) lub magazyn nie da się
    odczytać, aplikacja wraca do domyślnych korzeni Dart.
+5. Do weryfikacji na urządzeniu ekran konfiguracji pokazuje liczbę dodanych
+   certyfikatów oraz wystawcę ostatniego odrzuconego certyfikatu serwera.
 
 ## Konsekwencje
 

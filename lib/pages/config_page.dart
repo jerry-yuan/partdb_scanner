@@ -4,6 +4,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../l10n/app_localizations.dart';
 import '../services/api_service.dart';
 import '../services/oauth_service.dart';
+import '../services/system_http_client.dart';
 import 'barcode_scan_page.dart';
 
 class ConfigPage extends StatefulWidget {
@@ -434,6 +435,13 @@ class _ConfigPageState extends State<ConfigPage> {
                   color: Colors.grey[600],
                 ),
               ),
+            Text(
+              SystemHttpClient.diagnostic,
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.grey[600],
+              ),
+            ),
           ],
         ),
       ),
