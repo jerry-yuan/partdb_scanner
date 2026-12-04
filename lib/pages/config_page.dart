@@ -383,6 +383,7 @@ class _ConfigPageState extends State<ConfigPage> {
                   items: const [
                     DropdownMenuItem(value: 'en', child: Text('English')),
                     DropdownMenuItem(value: 'pl', child: Text('Polski')),
+                    DropdownMenuItem(value: 'zh', child: Text('简体中文')),
                   ],
                   onChanged: (value) {
                     if (value != null) {
