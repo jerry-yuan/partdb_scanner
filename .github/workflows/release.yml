@@ -1,0 +1,117 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - '**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Release build
+    runs-on: ubuntu-latest
+
+    # Signing secrets (optional). When all are present the APK is signed with
+    # the upload keystore, otherwise Flutter falls back to the debug signing key.
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Gradle 8.14.x does not support Java 25 (the runner default).
+      # AGP 8.11.1 requires JDK 17, so pin it explicitly.
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Flutter 3.50+ requires Gradle >= 9.3.1 / AGP >= 9.1.1, while this
+      # project still uses Gradle 8.14.1 / AGP 8.11.1. Pin 3.44.x (which
+      # supports that toolchain) until the Android build is migrated.
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.9'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test
+        run: flutter test
+
+      - name: Compute version
+        id: version
+        run: |
+          # versionCode: Unix timestamp in minutes (monotonically increasing).
+          version_code=$(( $(date -u +%s) / 60 ))
+          # versionName: JSG-yyyyMMddHHMMss (UTC; add TZ=Asia/Shanghai if needed).
+          version_name="JSG-$(date -u +%Y%m%d%H%M%S)"
+          echo "code=$version_code" >> "$GITHUB_OUTPUT"
+          echo "name=$version_name" >> "$GITHUB_OUTPUT"
+          echo "versionCode=$version_code versionName=$version_name"
+
+      - name: Check signing configuration
+        id: signing
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ] && [ -n "$KEY_ALIAS" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Signing secrets are not fully configured; the APK will be debug-signed."
+          fi
+
+      - name: Decode keystore
+        if: steps.signing.outputs.enabled == 'true'
+        run: echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+
+      - name: Create key.properties
+        if: steps.signing.outputs.enabled == 'true'
+        run: |
+          cat > android/key.properties <<EOF
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=upload-keystore.jks
+          EOF
+
+      - name: Build release APK
+        run: |
+          flutter build apk --release \
+            --build-name="${{ steps.version.outputs.name }}" \
+            --build-number="${{ steps.version.outputs.code }}"
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: partdb_scanner-${{ steps.version.outputs.name }}
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
+
+      - name: Write summary
+        run: |
+          {
+            echo "### Release build"
+            echo ""
+            echo "- Branch: \`${{ github.ref_name }}\`"
+            echo "- Commit: \`${{ github.sha }}\`"
+            echo "- versionCode: \`${{ steps.version.outputs.code }}\`"
+            echo "- versionName: \`${{ steps.version.outputs.name }}\`"
+            echo "- Signed with upload keystore: \`${{ steps.signing.outputs.enabled }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
