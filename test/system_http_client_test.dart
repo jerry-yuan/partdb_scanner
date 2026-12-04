@@ -26,14 +26,12 @@ void main() {
     final client = await SystemHttpClient.create();
 
     expect(calls, 1);
-    expect(SystemHttpClient.receivedCertificateCount, 1);
     expect(client, isA<IOClient>());
     client.close();
   });
 
   test('falls back to the default client without a platform channel', () async {
     final client = await SystemHttpClient.create();
-    expect(SystemHttpClient.lastError, isNotNull);
     expect(client, isA<IOClient>());
     client.close();
   });

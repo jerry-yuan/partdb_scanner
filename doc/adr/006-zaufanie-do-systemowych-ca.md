@@ -36,8 +36,6 @@ tokenów API oraz danych magazynowych.
 4. Zwykła walidacja łańcucha i nazwy hosta pozostaje włączona. Jeśli kanał
    platformowy jest niedostępny (testy, inne platformy) lub magazyn nie da się
    odczytać, aplikacja wraca do domyślnych korzeni Dart.
-5. Do weryfikacji na urządzeniu ekran konfiguracji pokazuje liczbę dodanych
-   certyfikatów oraz wystawcę ostatniego odrzuconego certyfikatu serwera.
 
 ## Konsekwencje
 
